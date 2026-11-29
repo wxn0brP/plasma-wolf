@@ -17,15 +17,15 @@
         "build:public": "bun build public/index.ts --outdir public --sourcemap --minify"
     },
     "dependencies": {
-        "@wxn0brp/event-emitter": "0.0.5"
+        "@wxn0brp/event-emitter": "0.0.9"
     },
     "devDependencies": {
         "@types/bun": "*",
         "@wxn0brp/biome": "*",
-        "@wxn0brp/flanker-dialog": "~0.1.0",
-        "@wxn0brp/flanker-ui": "~0.5.1",
+        "@wxn0brp/flanker-dialog": "^0.1.4",
+        "@wxn0brp/flanker-ui": "^0.6.0",
         "tsc-alias": "*",
-        "typescript": "^5"
+        "typescript": "^7"
     },
     "files": [
         "dist"
