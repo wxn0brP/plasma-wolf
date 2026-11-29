@@ -21,6 +21,7 @@
     },
     "devDependencies": {
         "@types/bun": "*",
+        "@wxn0brp/biome": "*",
         "@wxn0brp/flanker-dialog": "~0.1.0",
         "@wxn0brp/flanker-ui": "~0.5.1",
         "tsc-alias": "*",

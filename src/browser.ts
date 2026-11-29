@@ -29,7 +29,7 @@ export class WolfMenu extends WolfMenuCore {
 	}
 
 	_initMove() {
-		document.addEventListener("mousemove", (e) => {
+		document.addEventListener("mousemove", e => {
 			this._x = e.clientX;
 			this._y = e.clientY;
 			this.handleMove();
@@ -37,7 +37,7 @@ export class WolfMenu extends WolfMenuCore {
 	}
 
 	_initClick() {
-		document.addEventListener("click", (e) => {
+		document.addEventListener("click", e => {
 			this._x = e.clientX;
 			this._y = e.clientY;
 			if (this._active) this.selected();

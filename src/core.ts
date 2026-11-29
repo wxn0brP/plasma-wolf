@@ -10,7 +10,10 @@ export class WolfMenuCore {
 	_active = false;
 	_selectedCommands: Command[] = [];
 	_logFn = console.log;
-	_cancelCommand: Command = { name: "Cancel", action: () => { } };
+	_cancelCommand: Command = {
+		name: "Cancel",
+		action: () => {},
+	};
 
 	distanceAccept = true;
 	distanceCount = 60;
@@ -19,7 +22,7 @@ export class WolfMenuCore {
 
 	emitter = new VEE<WolfMenuEvents>();
 
-	constructor(public _commands: CommandMap) { }
+	constructor(public _commands: CommandMap) {}
 
 	init() {
 		this.emitter.emit("initialized");
@@ -27,7 +30,11 @@ export class WolfMenuCore {
 
 	handleMove(radius = this.threshold * 2) {
 		const delta = getDelta(this._startX, this._startY, this._x, this._y);
-		const direction = getDirection(delta, this._selectedCommands.length, this.threshold);
+		const direction = getDirection(
+			delta,
+			this._selectedCommands.length,
+			this.threshold,
+		);
 		const distance = getDistance(delta);
 
 		this.emitter.emit("distance", distance, direction);
@@ -39,8 +46,8 @@ export class WolfMenuCore {
 		return {
 			delta,
 			direction,
-			distance
-		}
+			distance,
+		};
 	}
 
 	openMenu(commandName: string = this.startCommand) {
@@ -58,28 +65,24 @@ export class WolfMenuCore {
 		this._active = false;
 		const direction = this.getDirection();
 		const command =
-			direction >= this._selectedCommands.length ?
-				this._cancelCommand :
-				this._selectedCommands[direction];
+			direction >= this._selectedCommands.length
+				? this._cancelCommand
+				: this._selectedCommands[direction];
 
 		this.emitter.emit("commandSelected", command);
 
-		if ("go" in command)
-			return this.openMenu(command.go);
+		if ("go" in command) return this.openMenu(command.go);
 
 		if ("action" in command) {
 			command.action();
 			this.emitter.emit("commandExecuted", command);
-		}
-		else
-			this._logFn("Unknown command type", command);
+		} else this._logFn("Unknown command type", command);
 
 		this.emitter.emit("menuClosed");
 	}
 
 	getDirection(delta?: Delta): number {
-		if (!delta)
-			delta = getDelta(this._startX, this._startY, this._x, this._y);
+		if (!delta) delta = getDelta(this._startX, this._startY, this._x, this._y);
 		return getDirection(delta, this._selectedCommands.length, this.threshold);
 	}
 
